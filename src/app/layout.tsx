@@ -24,9 +24,9 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Emirhan Solmaz | Solidity, Avalanche, Stellar",
+  title: "Emirhan Solmaz | Solidity, Avalanche, Stellar, Midnight",
   description:
-    "Emirhan Solmaz builds complete products, from database to deploy. Team1 Turkiye collaborator, Solidity on Avalanche, Stellar Ambassador.",
+    "Emirhan Solmaz builds complete products, from database to deploy. Team1 Turkiye collaborator, Solidity on Avalanche, Stellar Ambassador, Midnight Nightforce Ambassador.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

@@ -9,11 +9,17 @@ import {
 import Image from "next/image";
 import { useRef, useState } from "react";
 import type { IconType } from "react-icons";
-import { SiSolidity, SiStellar } from "react-icons/si";
+import { SiRust, SiSolidity, SiStellar } from "react-icons/si";
 import { usePrefersReducedMotion } from "@/lib/motion";
 import { CONTAINER, EASE } from "@/lib/ui";
 
-type Logo = { src: string; width: number; height: number };
+type Logo = {
+  src: string;
+  width: number;
+  height: number;
+  /** Width override for wordmarks with a taller aspect ratio. */
+  className?: string;
+};
 
 type Item = {
   key: string;
@@ -26,7 +32,7 @@ type Item = {
   Icon?: IconType;
 };
 
-// Order is priority: Team1 Turkiye leads, Stellar comes last.
+// Order is the user's choice: Team1 Turkiye leads, Midnight closes.
 const ITEMS: Item[] = [
   {
     key: "team1",
@@ -41,7 +47,20 @@ const ITEMS: Item[] = [
     logo: { src: "/logos/avalanche.png", width: 2000, height: 295 },
   },
   { key: "solidity", name: "Solidity", role: "Smart contracts", Icon: SiSolidity },
-  { key: "stellar", name: "Stellar", role: "Ambassador", note: "New", Icon: SiStellar },
+  { key: "stellar", name: "Stellar", role: "Ambassador", Icon: SiStellar },
+  { key: "rust", name: "Rust", role: "Currently learning", Icon: SiRust },
+  {
+    key: "midnight",
+    name: "Midnight",
+    role: "Nightforce Ambassador",
+    note: "New",
+    logo: {
+      src: "/logos/midnight.svg",
+      width: 162,
+      height: 36,
+      className: "h-auto w-[min(80vw,46rem)]",
+    },
+  },
 ];
 
 const NAME_CLASS =
@@ -57,7 +76,7 @@ function Title({ item }: { item: Item }) {
         height={item.logo.height}
         loading="eager"
         sizes="(min-width: 1100px) 62rem, 88vw"
-        className="h-auto w-[min(88vw,62rem)]"
+        className={item.logo.className ?? "h-auto w-[min(88vw,62rem)]"}
       />
     );
   }
@@ -103,7 +122,7 @@ export default function Web3() {
   }
 
   return (
-    <div ref={ref} className="h-[360dvh]">
+    <div ref={ref} className="h-[540dvh]">
       <div className="sticky top-0 flex h-[100dvh] flex-col justify-between overflow-hidden py-24">
         <div className={CONTAINER}>
           <h2 className="font-mono text-sm text-muted">Web3</h2>

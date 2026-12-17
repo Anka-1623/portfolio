@@ -3,7 +3,7 @@ import RevealOnScroll from "./RevealOnScroll";
 import WordReveal from "./WordReveal";
 
 const STATEMENT =
-  "I build complete products on my own, from the database to the deploy. Now I'm taking that into Web3 as a Team1 Turkiye collaborator, writing Solidity on Avalanche and serving as a Stellar Ambassador.";
+  "I build complete products on my own, from the database to the deploy. Now I'm taking that into Web3 as a Team1 Turkiye collaborator, writing Solidity on Avalanche and serving as a Stellar Ambassador and a Midnight Nightforce Ambassador.";
 
 const FACTS = [
   { label: "Building", value: "EduTask" },
@@ -28,6 +28,8 @@ export default function About() {
           "Avalanche",
           "Stellar",
           "Ambassador",
+          "Midnight",
+          "Nightforce",
         ]}
         className="max-w-5xl font-serif text-[clamp(2rem,4.6vw,4.4rem)] leading-[1.08] tracking-tight"
       />

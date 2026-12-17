@@ -5,6 +5,7 @@ import {
   PiGraduationCap,
   PiMountains,
   PiRocketLaunch,
+  PiSolarPanel,
 } from "react-icons/pi";
 import {
   SiArduino,
@@ -17,11 +18,14 @@ import {
   SiNextdotjs,
   SiPython,
   SiReact,
+  SiRust,
   SiSolidity,
   SiSupabase,
   SiTailwindcss,
   SiVercel,
+  SiThreedotjs,
   SiVite,
+  SiWebassembly,
 } from "react-icons/si";
 import AvalancheIcon from "@/components/AvalancheIcon";
 
@@ -36,7 +40,7 @@ export const skillGroups = [
   },
   {
     label: "Web3",
-    items: ["Solidity", "Avalanche", "Stellar"],
+    items: ["Solidity", "Avalanche", "Stellar", "Rust", "Midnight"],
   },
   {
     label: "Data & Infra",
@@ -106,6 +110,26 @@ export const projects: Project[] = [
         label: "GitHub",
         href: "https://github.com/Anka-1623/team1-turkiye-takvim",
       },
+    ],
+  },
+  {
+    name: "GreenConsensus",
+    tagline: "Neighbourhood solar sharing with a verifiable ledger",
+    description:
+      "Homes share surplus solar through a community battery, every transfer goes into a hash chain anchored on Avalanche Fuji, and a consensus experiment measures what that record costs. A Rust engine runs in the browser through WebAssembly.",
+    stack: [
+      { name: "Rust", Icon: SiRust },
+      { name: "WebAssembly", Icon: SiWebassembly },
+      { name: "React", Icon: SiReact },
+      { name: "Three.js", Icon: SiThreedotjs },
+      { name: "Avalanche", Icon: AvalancheIcon },
+    ],
+    status: "Simulation prototype",
+    visual: PiSolarPanel,
+    tone: "dark",
+    links: [
+      { label: "Live demo", href: "https://greenconsensus.vercel.app" },
+      { label: "GitHub", href: "https://github.com/Anka-1623/greenconsensus" },
     ],
   },
   {
