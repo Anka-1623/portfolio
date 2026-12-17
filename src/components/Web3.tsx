@@ -11,6 +11,8 @@ import { useRef, useState } from "react";
 import type { IconType } from "react-icons";
 import { SiRust, SiSolidity, SiStellar } from "react-icons/si";
 import { usePrefersReducedMotion } from "@/lib/motion";
+import AsciiGlyph from "./ascii/AsciiGlyph";
+import ScrambleText from "./ascii/ScrambleText";
 import { CONTAINER, EASE } from "@/lib/ui";
 
 type Logo = {
@@ -125,7 +127,9 @@ export default function Web3() {
     <div ref={ref} className="h-[540dvh]">
       <div className="sticky top-0 flex h-[100dvh] flex-col justify-between overflow-hidden py-24">
         <div className={CONTAINER}>
-          <h2 className="font-mono text-sm text-muted">Web3</h2>
+          <h2 className="font-mono text-sm text-muted">
+            <ScrambleText text="Web3" />
+          </h2>
         </div>
 
         <div className={`${CONTAINER} relative`}>
@@ -138,9 +142,9 @@ export default function Web3() {
                 animate={{ opacity: 1, scale: 1 }}
                 exit={{ opacity: 0, scale: 1.04 }}
                 transition={{ duration: 0.5, ease: EASE }}
-                className="pointer-events-none absolute right-6 top-1/2 -translate-y-1/2 text-fg/[0.08] sm:right-10"
+                className="pointer-events-none absolute right-6 top-1/2 size-[44vh] max-w-[70vw] -translate-y-1/2 sm:right-10"
               >
-                <item.Icon className="size-[34vh] max-w-[70vw]" />
+                <AsciiGlyph Icon={item.Icon} className="size-full text-fg/[0.22]" />
               </motion.div>
             )}
           </AnimatePresence>

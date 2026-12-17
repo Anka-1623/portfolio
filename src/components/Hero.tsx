@@ -1,6 +1,5 @@
 "use client";
 
-import dynamic from "next/dynamic";
 import {
   motion,
   useMotionTemplate,
@@ -13,9 +12,9 @@ import {
 import { useRef } from "react";
 import { PiArrowRight } from "react-icons/pi";
 import { CONTAINER, EASE } from "@/lib/ui";
+import AsciiGem from "./ascii/AsciiGem";
 import Magnetic from "./Magnetic";
 
-const HeroScene = dynamic(() => import("./HeroScene"), { ssr: false });
 
 const LINES = ["EMIRHAN", "SOLMAZ"];
 const REST_POSITION = 0.78;
@@ -58,9 +57,9 @@ export default function Hero() {
       <motion.div
         aria-hidden
         style={{ y: sceneY }}
-        className="pointer-events-none absolute right-[-8%] top-[6%] h-[62%] w-[60%] opacity-70 max-sm:opacity-40"
+        className="pointer-events-none absolute right-[-8%] top-[6%] h-[62%] w-[60%] opacity-90 max-sm:opacity-50"
       >
-        <HeroScene progress={scrollYProgress} />
+        <AsciiGem progress={scrollYProgress} />
       </motion.div>
 
       <div className={`${CONTAINER} relative`}>

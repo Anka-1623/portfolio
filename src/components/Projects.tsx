@@ -10,6 +10,8 @@ import { createRef, useMemo, type RefObject } from "react";
 import { PiArrowUpRight } from "react-icons/pi";
 import { projects, type Project } from "@/lib/data";
 import { CONTAINER } from "@/lib/ui";
+import AsciiGlyph from "./ascii/AsciiGlyph";
+import ScrambleText from "./ascii/ScrambleText";
 import MaskText from "./MaskText";
 import RollText from "./RollText";
 
@@ -18,21 +20,21 @@ const TONES = {
     panel: "bg-bg-2 text-fg",
     muted: "text-fg/60",
     rule: "border-fg/15",
-    watermark: "text-fg/[0.05]",
+    ascii: "text-fg/[0.2]",
     chip: "border-fg/15 bg-fg/[0.04]",
   },
   accent: {
     panel: "bg-accent text-ink",
     muted: "text-ink/70",
     rule: "border-ink/25",
-    watermark: "text-ink/[0.1]",
+    ascii: "text-ink/[0.22]",
     chip: "border-ink/25 bg-ink/[0.06]",
   },
   paper: {
     panel: "bg-paper text-ink",
     muted: "text-ink/60",
     rule: "border-ink/15",
-    watermark: "text-ink/[0.06]",
+    ascii: "text-ink/[0.18]",
     chip: "border-ink/15 bg-ink/[0.04]",
   },
 } as const;
@@ -74,10 +76,16 @@ function ProjectPanel({
         style={recedes ? { scale } : undefined}
         className={`relative flex h-full origin-top flex-col justify-between overflow-hidden rounded-[28px] p-6 sm:p-12 ${tone.panel}`}
       >
-        <Visual
+        <div
           aria-hidden
-          className={`pointer-events-none absolute -bottom-16 -right-10 size-[22rem] sm:size-[30rem] ${tone.watermark}`}
-        />
+          className="pointer-events-none absolute -bottom-16 -right-10 size-[22rem] sm:size-[30rem]"
+        >
+          <AsciiGlyph
+            Icon={Visual}
+            hot={project.tone === "accent" ? "#0a0a0b" : undefined}
+            className={`size-full ${tone.ascii}`}
+          />
+        </div>
 
         {singleLink && (
           // Makes the whole panel a link when there is a single destination.
@@ -92,9 +100,10 @@ function ProjectPanel({
         )}
 
         <div className="relative z-20 flex items-start justify-between gap-6">
-          <span className={`font-mono text-sm ${tone.muted}`}>
-            {project.status}
-          </span>
+          <ScrambleText
+            text={project.status}
+            className={`font-mono text-sm ${tone.muted}`}
+          />
           <div className="flex flex-wrap justify-end gap-x-5 gap-y-1 text-sm">
             {project.links.map((link) => (
               <a
